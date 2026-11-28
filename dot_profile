@@ -1,0 +1,31 @@
+# ~/.profile
+# shellcheck shell=sh
+
+pathadd() {
+  [ -d "$1" ] || return
+
+  case ":${PATH}:" in
+  *:"$1":*) ;;
+  *)
+    PATH="$1${PATH:+:$PATH}"
+    ;;
+  esac
+}
+
+pathadd ~/.opt/ffmpeg/bin
+pathadd ~/.opt/jdtls/bin
+
+unset -f pathadd
+
+if command -v nvim >/dev/null 2>&1; then
+  export EDITOR=nvim
+  export MANPAGER='nvim +Man!'
+elif command -v vim >/dev/null 2>&1; then
+  export EDITOR=vim
+else
+  export EDITOR=vi
+fi
+
+export NVM_DIR="${HOME}/.nvm"
+
+export UV_NO_MODIFY_PATH=1
