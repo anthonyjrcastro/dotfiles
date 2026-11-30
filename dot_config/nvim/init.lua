@@ -116,6 +116,14 @@ vim.api.nvim_create_autocmd('BufReadPost', {
   end,
 })
 
+vim.api.nvim_create_autocmd('TextYankPost', {
+  group = augroup,
+  desc = 'Highlight the yanked text',
+  callback = function()
+    vim.hl.on_yank { higroup = 'Visual', timeout = 300 }
+  end,
+})
+
 -- Don't load the plugin and autoload portions of netrw.
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
