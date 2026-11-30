@@ -124,6 +124,7 @@ vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
 vim.pack.add {
+  'https://github.com/chomosuke/typst-preview.nvim',
   'https://github.com/ibhagwan/fzf-lua',
   'https://github.com/justinmk/vim-dirvish',
   'https://github.com/kylechui/nvim-surround',
@@ -134,6 +135,10 @@ vim.pack.add {
   'https://github.com/stevearc/quicker.nvim',
   'https://github.com/tpope/vim-eunuch',
   'https://github.com/tpope/vim-fugitive',
+}
+
+require('typst-preview').setup {
+  dependencies_bin = { tinymist = 'tinymist', websocat = 'websocat' },
 }
 
 require('fzf-lua').setup {
