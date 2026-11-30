@@ -99,7 +99,7 @@ vim.api.nvim_create_autocmd('BufReadPost', {
   group = augroup,
   desc = 'Restore position when opening buffer',
   callback = function(ev)
-    local exclude = { 'gitcommit', 'xxd', 'gitrebase' }
+    local exclude = { 'gitcommit', 'gitrebase' }
     if vim.tbl_contains(exclude, vim.bo[ev.buf].filetype) or vim.wo.diff then
       return
     end
