@@ -53,6 +53,8 @@ vim.keymap.set({ 'n', 'x' }, 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true })
 vim.keymap.set({ 'n', 'x', 'o' }, 'n', "'Nn'[v:searchforward]", { expr = true })
 vim.keymap.set({ 'n', 'x', 'o' }, 'N', "'nN'[v:searchforward]", { expr = true })
 
+vim.keymap.set('x', 'g/', '<Esc>/\\%V')
+
 vim.keymap.set('n', '<M-]>', 'gt')
 vim.keymap.set('n', '<M-[>', 'gT')
 
