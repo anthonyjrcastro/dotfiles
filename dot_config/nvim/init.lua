@@ -1,8 +1,3 @@
--- Acknowledgements:
---
--- - [justinmk](https://github.com/justinmk/config/tree/master/.config/nvim)
--- - [LazyVim](https://github.com/LazyVim/LazyVim/tree/main/lua/lazyvim/config)
-
 vim.cmd [[
 " Text object: All lines
 func! s:line_outer_movement() abort
