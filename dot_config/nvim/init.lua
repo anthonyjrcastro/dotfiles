@@ -35,11 +35,14 @@ vim.o.softtabstop = -1
 vim.o.ignorecase = true
 vim.o.smartcase = true
 
+vim.o.scrolloff = 1
+vim.o.sidescrolloff = 2
+
 vim.o.breakindent = true
 vim.o.linebreak = true
 
 vim.o.list = true
-vim.opt.listchars:append { tab = '» ', trail = '⣿', nbsp = '␣' }
+vim.opt.listchars:append { tab = '» ', trail = '⣿', extends = '…', precedes = '…', nbsp = '␣' }
 
 vim.o.cedit = '^X'
 vim.o.wildignorecase = true
