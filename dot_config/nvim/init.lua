@@ -121,6 +121,7 @@ vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
 vim.pack.add {
+  'https://github.com/OXY2DEV/markview.nvim',
   'https://github.com/chomosuke/typst-preview.nvim',
   'https://github.com/ibhagwan/fzf-lua',
   'https://github.com/justinmk/vim-dirvish',
@@ -133,6 +134,9 @@ vim.pack.add {
   'https://github.com/tpope/vim-eunuch',
   'https://github.com/tpope/vim-fugitive',
 }
+
+local presets = require 'markview.presets'
+require('markview').setup(presets.no_nerd_fonts)
 
 require('typst-preview').setup {
   dependencies_bin = { tinymist = 'tinymist', websocat = 'websocat' },
