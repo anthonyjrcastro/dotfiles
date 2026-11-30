@@ -52,9 +52,6 @@ vim.o.wildignorecase = true
 vim.keymap.set({ 'n', 'x' }, 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true })
 vim.keymap.set({ 'n', 'x' }, 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true })
 
-vim.keymap.set({ 'n', 'x' }, '<Down>', '<C-D>')
-vim.keymap.set({ 'n', 'x' }, '<Up>', '<C-U>')
-
 vim.keymap.set({ 'n', 'x', 'o' }, 'n', "'Nn'[v:searchforward]", { expr = true })
 vim.keymap.set({ 'n', 'x', 'o' }, 'N', "'nN'[v:searchforward]", { expr = true })
 
