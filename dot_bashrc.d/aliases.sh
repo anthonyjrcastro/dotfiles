@@ -6,10 +6,11 @@ alias l.='ls -d .* --color=auto'
 alias la='ls -a --color=auto'
 alias ll='ls -l --color=auto'
 
-alias ...=../..
-alias ....=../../..
-alias .....=../../../..
-alias ......=../../../../..
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias .....='cd ../../../..'
+alias ......='cd ../../../../..'
 
 alias grep='grep --color=auto'
 alias egrep='grep -E --color=auto'
