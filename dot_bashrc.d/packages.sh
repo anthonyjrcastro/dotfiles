@@ -9,5 +9,3 @@ command -v fzf >/dev/null 2>&1 && eval "$(fzf --bash)"
 [ -s "${HOME}/.cargo/env" ] && \. "${HOME}/.cargo/env"
 
 [ -s /usr/share/git-core/contrib/completion/git-prompt.sh ] && \. /usr/share/git-core/contrib/completion/git-prompt.sh
-
-command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash)"
