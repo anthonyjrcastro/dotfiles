@@ -130,7 +130,6 @@ vim.g.loaded_netrwPlugin = 1
 
 vim.pack.add {
   'https://github.com/OXY2DEV/markview.nvim',
-  'https://github.com/chomosuke/typst-preview.nvim',
   'https://github.com/ibhagwan/fzf-lua',
   'https://github.com/justinmk/vim-dirvish',
   'https://github.com/kylechui/nvim-surround',
@@ -145,10 +144,6 @@ vim.pack.add {
 
 local presets = require 'markview.presets'
 require('markview').setup(presets.no_nerd_fonts)
-
-require('typst-preview').setup {
-  dependencies_bin = { tinymist = 'tinymist', websocat = 'websocat' },
-}
 
 require('fzf-lua').setup {
   fzf_colors = true,
@@ -238,7 +233,6 @@ vim.lsp.enable {
   'emmylua_ls',
   'jdtls',
   'pyright',
-  'tinymist',
 }
 
 vim.api.nvim_create_autocmd('LspAttach', {
