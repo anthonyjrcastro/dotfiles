@@ -102,7 +102,6 @@ vim.pack.add({
 	"https://github.com/mfussenegger/nvim-lint",
 	"https://github.com/neovim/nvim-lspconfig",
 	"https://github.com/stevearc/conform.nvim",
-	"https://github.com/stevearc/quicker.nvim",
 	"https://github.com/tpope/vim-eunuch",
 	"https://github.com/tpope/vim-fugitive",
 })
@@ -236,7 +235,3 @@ require("conform").setup({
 })
 
 vim.o.formatexpr = "v:lua.require('conform').formatexpr()"
-
-require("quicker").setup({
-	type_icons = { E = "E ", W = "W ", I = "I ", N = "N ", H = "H " },
-})
