@@ -1,33 +1,3 @@
-vim.cmd [[
-" Text object: All lines
-func! s:line_outer_movement() abort
-  if empty(getline(1)) && 1 == line('$')
-    return "\<Esc>"
-  endif
-  let [lopen, copen, lclose, cclose] = [1, 1, line('$'), 1]
-  call setpos("'[", [0, lopen, copen, 0])
-  call setpos("']", [0, lclose, cclose, 0])
-  return "'[o']"
-endf
-
-xnoremap <expr> al <SID>line_outer_movement()
-onoremap al <Cmd>normal Val<CR>
-
-" Text object: Inner line
-func! s:line_inner_movement() abort
-  if empty(getline('.'))
-    return "\<Esc>"
-  endif
-  let [lopen, copen, lclose, cclose] = [line('.'), match(getline('.'), '\S')+1, line('.'), col('$')-1]
-  call setpos("'[", [0, lopen, copen, 0])
-  call setpos("']", [0, lclose, cclose, 0])
-  return "`[o`]"
-endf
-
-xnoremap <expr> il <SID>line_inner_movement()
-onoremap il <Cmd>normal vil<CR>
-]]
-
 vim.o.expandtab = true
 vim.o.shiftwidth = 2
 vim.o.softtabstop = -1
