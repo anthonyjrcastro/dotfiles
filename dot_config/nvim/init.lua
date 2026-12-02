@@ -28,12 +28,12 @@ vim.keymap.set("x", "g/", "<Esc>/\\%V")
 vim.keymap.set("n", "<M-]>", "gt")
 vim.keymap.set("n", "<M-[>", "gT")
 
--- Go to previous (or any other) window.
+-- Go to previous window.
 local function switch_to_alt_win()
 	local currwin = vim.fn.winnr()
 	vim.cmd("wincmd p")
 	if vim.fn.winnr() == currwin then
-		-- Force window-switch to anywhere.
+		-- Switch window to anywhere.
 		vim.cmd("wincmd w")
 	end
 end
@@ -44,7 +44,7 @@ vim.keymap.set("n", "<Tab>", function()
 	else
 		vim.cmd(vim.v.count .. "wincmd w")
 	end
-end, { desc = "Go to previous (or any other) window" })
+end, { desc = "Go to previous or [count] window" })
 
 vim.keymap.set("n", "<S-Tab>", "<C-^>")
 
@@ -72,7 +72,7 @@ local augroup = vim.api.nvim_create_augroup("my.config", {})
 
 vim.api.nvim_create_autocmd("BufReadPost", {
 	group = augroup,
-	desc = "Restore position when opening buffer",
+	desc = "Restore last cursor position",
 	callback = function(ev)
 		local exclude = { "gitcommit", "gitrebase" }
 		if vim.tbl_contains(exclude, vim.bo[ev.buf].filetype) or vim.wo.diff then
@@ -88,7 +88,7 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 
 vim.api.nvim_create_autocmd("TextYankPost", {
 	group = augroup,
-	desc = "Highlight the yanked text",
+	desc = "Highlight yanked text",
 	callback = function()
 		vim.hl.on_yank({ higroup = "Visual", timeout = 300 })
 	end,
@@ -123,7 +123,7 @@ vim.keymap.set("n", "<M-/>", function()
 	else
 		vim.cmd("FzfLua live_grep")
 	end
-end, { desc = "FzfLua {files/live_grep}" })
+end, { desc = "FzfLua [files/live_grep]" })
 
 local gitsigns = require("gitsigns")
 
@@ -149,7 +149,7 @@ gitsigns.setup({
 			else
 				gitsigns.nav_hunk("next")
 			end
-		end, "Jump to the next hunk")
+		end, "Jump to next hunk")
 
 		nnoremap("[c", function()
 			if vim.wo.diff then
@@ -157,15 +157,15 @@ gitsigns.setup({
 			else
 				gitsigns.nav_hunk("prev")
 			end
-		end, "Jump to the previous hunk")
+		end, "Jump to previous hunk")
 
 		nnoremap("Ub", function()
 			gitsigns.blame_line({ full = true })
-		end, "Run blame on current line")
+		end, "Run current line blame")
 
-		nnoremap("Up", gitsigns.preview_hunk_inline, "Preview the hunk under cursor")
-		nnoremap("Ur", gitsigns.reset_hunk, "Reset the hunk under cursor")
-		nnoremap("Us", gitsigns.stage_hunk, "Stage the hunk under cursor")
+		nnoremap("Up", gitsigns.preview_hunk_inline, "Preview hunk near cursor")
+		nnoremap("Ur", gitsigns.reset_hunk, "Reset hunk near cursor")
+		nnoremap("Us", gitsigns.stage_hunk, "Stage hunk near cursor")
 	end,
 })
 
@@ -187,7 +187,7 @@ vim.api.nvim_create_autocmd("BufWritePost", {
 
 vim.keymap.set("n", "gK", function()
 	vim.diagnostic.open_float()
-end, { desc = "Show diagnostics under the cursor" })
+end, { desc = "Show diagnostics near cursor" })
 
 vim.keymap.set("n", "grq", function()
 	vim.diagnostic.setqflist()
