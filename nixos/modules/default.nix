@@ -15,10 +15,12 @@
   };
 
   environment.systemPackages = with pkgs; [
+    file
     p7zip
     tree
     unzip
     wget
+    wl-clipboard
     zip
   ];
 
