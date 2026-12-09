@@ -18,6 +18,7 @@ PS1='\[\e[32m\]\u\[\e[0m\]@\h \[\e[34m\]\W\[\e[0m\]\$ '
 
 if command -v eza >/dev/null 2>&1; then
   alias ls=eza
+  alias l.='eza -d .*'
   alias la='eza -a'
   alias ll='eza -l'
   alias lt='eza -T'

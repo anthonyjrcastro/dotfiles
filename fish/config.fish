@@ -4,6 +4,7 @@ set -g fish_greeting
 
 if command -sq eza
   abbr -a ls eza
+  abbr -a l. 'eza -d .*'
   abbr -a la 'eza -a'
   abbr -a ll 'eza -l'
   abbr -a lt 'eza -T'
