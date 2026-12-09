@@ -1,0 +1,6 @@
+"\C-p": history-search-backward
+"\C-n": history-search-forward
+
+set completion-ignore-case on
+set echo-control-characters off
+set show-all-if-ambiguous on

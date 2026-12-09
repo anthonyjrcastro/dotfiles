@@ -1,0 +1,6 @@
+command = fish
+
+mouse-hide-while-typing = true
+
+theme = Modus Operandi
+window-theme = ghostty
