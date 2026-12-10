@@ -20,7 +20,6 @@
     tree
     unzip
     wget
-    wl-clipboard
     zip
   ];
 

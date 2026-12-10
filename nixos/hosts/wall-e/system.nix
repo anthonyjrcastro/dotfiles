@@ -28,6 +28,11 @@
     localsend.enable = true;
   };
 
+  environment.systemPackages = with pkgs; [
+    kdePackages.ksshaskpass
+    wl-clipboard
+  ];
+
   networking.networkmanager.enable = true;
   services.printing.enable = true;
 
