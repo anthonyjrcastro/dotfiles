@@ -17,6 +17,7 @@
   environment.systemPackages = with pkgs; [
     file
     p7zip
+    parted
     tree
     unzip
     wget
