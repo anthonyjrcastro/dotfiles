@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   cfg = config.my.nixos.plasma;
@@ -14,11 +14,15 @@ in
       desktopManager.plasma6.enable = true;
     };
 
+    environment.systemPackages = with pkgs; [
+      kdePackages.ksshaskpass
+      wl-clipboard
+    ];
+
     programs.ssh = {
       startAgent = true;
       enableAskPassword = true;
     };
-
     environment.variables.SSH_ASKPASS_REQUIRE = "prefer";
   };
 }

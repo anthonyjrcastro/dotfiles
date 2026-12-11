@@ -11,7 +11,6 @@ in
   config = lib.mkIf cfg.enable {
     services = {
       pulseaudio.enable = false;
-
       pipewire = {
         enable = true;
         alsa.enable = true;
@@ -19,7 +18,6 @@ in
         pulse.enable = true;
       };
     };
-
     security.rtkit.enable = true;
   };
 }

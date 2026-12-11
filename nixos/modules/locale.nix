@@ -6,7 +6,6 @@ in
 {
   options.my.nixos.locale = {
     enable = lib.mkEnableOption "Locale";
-
     format = lib.mkOption {
       type = lib.types.str;
       default = "en_PH.UTF-8";
@@ -15,10 +14,8 @@ in
 
   config = lib.mkIf cfg.enable {
     time.timeZone = "Asia/Manila";
-
     i18n = {
       defaultLocale = cfg.format;
-
       extraLocaleSettings = {
         LC_ADDRESS = cfg.format;
         LC_IDENTIFICATION = cfg.format;
@@ -31,7 +28,6 @@ in
         LC_TIME = cfg.format;
       };
     };
-
     services.xserver.xkb.layout = "us";
   };
 }

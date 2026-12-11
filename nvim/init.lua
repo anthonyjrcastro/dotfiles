@@ -1,29 +1,25 @@
-vim.o.expandtab = true
-vim.o.shiftwidth = 2
-vim.o.softtabstop = -1
-
-vim.o.ignorecase = true
-vim.o.smartcase = true
-
-vim.o.scrolloff = 1
-vim.o.sidescrolloff = 2
-
-vim.o.breakindent = true
-vim.o.linebreak = true
-
-vim.o.list = true
-vim.o.listchars = "tab:» ,trail:⣿,extends:…,precedes:…,nbsp:␣"
-
-vim.o.cedit = "^X"
-vim.o.wildignorecase = true
+vim.g.markdown_recommended_style = 0
 
 vim.o.autocomplete = true
+vim.o.breakindent = true
+vim.o.cedit = "^X"
 vim.o.complete = ".,w,b,t,o"
 vim.o.completeopt = "menuone,popup,fuzzy,noselect"
-
+vim.o.expandtab = true
+vim.o.formatexpr = "v:lua.require('conform').formatexpr()"
+vim.o.ignorecase = true
+vim.o.linebreak = true
+vim.o.list = true
+vim.o.listchars = "tab:» ,trail:⣿,extends:…,precedes:…,nbsp:␣"
 vim.o.pumblend = 10
 vim.o.pumborder = "rounded"
 vim.o.pumheight = 10
+vim.o.scrolloff = 1
+vim.o.shiftwidth = 2
+vim.o.sidescrolloff = 2
+vim.o.smartcase = true
+vim.o.softtabstop = -1
+vim.o.wildignorecase = true
 vim.o.winblend = 10
 vim.o.winborder = "rounded"
 
@@ -42,7 +38,6 @@ vim.keymap.set("n", "<M-[>", "gT")
 local function switch_to_alt_win()
   local currwin = vim.fn.winnr()
   vim.cmd("wincmd p")
-
   if vim.fn.winnr() == currwin then
     vim.cmd("wincmd w")
   end
@@ -55,7 +50,6 @@ vim.keymap.set("n", "<Tab>", function()
     vim.cmd(vim.v.count .. "wincmd w")
   end
 end, { desc = "Go to previous or [count] window" })
-
 vim.keymap.set("n", "<S-Tab>", "<C-^>")
 
 vim.keymap.set({ "n", "i", "x" }, "<M-h>", [[<C-\><C-N><C-W>h]])
@@ -70,6 +64,14 @@ vim.keymap.set("n", "<C-Right>", '"<Cmd>vert resize +" . v:count1 . "<CR>"', { e
 
 vim.keymap.set("x", "Y", '"+y')
 vim.keymap.set("x", "D", '"+d')
+
+vim.keymap.set("n", "gK", function()
+  vim.diagnostic.open_float()
+end, { desc = "Show diagnostics near cursor" })
+
+vim.keymap.set("n", "grq", function()
+  vim.diagnostic.setqflist()
+end, { desc = "vim.diagnostic.setqflist()" })
 
 vim.keymap.set("c", "<C-A>", "<Home>")
 vim.keymap.set("c", "<C-B>", "<Left>")
@@ -93,7 +95,6 @@ vim.api.nvim_create_autocmd("BufReadPost", {
     if vim.tbl_contains(exclude, vim.bo[ev.buf].filetype) or vim.wo.diff then
       return
     end
-
     local mark = vim.api.nvim_buf_get_mark(ev.buf, '"')
     local lcount = vim.api.nvim_buf_line_count(ev.buf)
     if mark[1] > 0 and mark[1] <= lcount then
@@ -138,7 +139,6 @@ local gitsigns = require("gitsigns")
 gitsigns.setup({
   current_line_blame = true,
   signs_staged_enable = false,
-
   on_attach = function(bufnr)
     ---@param lhs string
     ---@param rhs string|function
@@ -146,7 +146,6 @@ gitsigns.setup({
     local function nnoremap(lhs, rhs, desc)
       local opts = { buffer = bufnr, desc = desc }
       vim.keymap.set("n", lhs, rhs, opts)
-
       -- Create some uppercase aliases.
       if not lhs:match("%W") then
         opts.remap = true
@@ -198,14 +197,6 @@ vim.api.nvim_create_autocmd("BufWritePost", {
   end,
 })
 
-vim.keymap.set("n", "gK", function()
-  vim.diagnostic.open_float()
-end, { desc = "Show diagnostics near cursor" })
-
-vim.keymap.set("n", "grq", function()
-  vim.diagnostic.setqflist()
-end, { desc = "vim.diagnostic.setqflist()" })
-
 vim.cmd("colorscheme modus")
 
 vim.lsp.enable({
@@ -253,6 +244,3 @@ require("conform").setup({
   },
   default_format_opts = { lsp_format = "fallback" },
 })
-
-vim.g.markdown_recommended_style = 0
-vim.o.formatexpr = "v:lua.require('conform').formatexpr()"
