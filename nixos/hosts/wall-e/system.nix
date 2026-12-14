@@ -17,6 +17,7 @@
   my.nixos = {
     audio.enable = true;
     locale.enable = true;
+    network.enable = true;
     plasma.enable = true;
   };
 
@@ -26,9 +27,6 @@
     google-chrome.enable = true;
     localsend.enable = true;
   };
-
-  networking.networkmanager.enable = true;
-  services.printing.enable = true;
 
   system.stateVersion = "26.11";
 }
