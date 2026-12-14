@@ -11,6 +11,13 @@ in
 {
   options.my.nixos.plasma = {
     enable = lib.mkEnableOption "Plasma";
+    dictionaries = lib.mkOption {
+      type = lib.types.listOf lib.types.package;
+      default = with pkgs; [
+        hunspellDicts.en-us
+        hyphenDicts.en-us
+      ];
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -19,10 +26,15 @@ in
       desktopManager.plasma6.enable = true;
     };
 
-    environment.systemPackages = with pkgs; [
-      kdePackages.ksshaskpass
-      wl-clipboard
-    ];
+    environment.systemPackages =
+      with pkgs;
+      [
+        hunspell
+        kdePackages.ksshaskpass
+        libreoffice-qt
+        wl-clipboard
+      ]
+      ++ cfg.dictionaries;
 
     programs.ssh = {
       startAgent = true;
