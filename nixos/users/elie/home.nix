@@ -48,6 +48,7 @@
     homeDirectory = "/home/elie";
 
     packages = with pkgs; [
+      chafa
       cloc
       ffmpeg-full
       haruna
