@@ -3,6 +3,7 @@
 {
   imports = [
     ./audio.nix
+    ./graphics.nix
     ./locale.nix
     ./network.nix
     ./plasma.nix
@@ -16,9 +17,11 @@
   };
 
   environment.systemPackages = with pkgs; [
+    fastfetch
     file
     p7zip
     parted
+    pciutils
     tree
     unzip
     wget
