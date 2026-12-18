@@ -3,6 +3,7 @@
 {
   programs = {
     bat.enable = true;
+    delta.enable = true;
     eza.enable = true;
     fd.enable = true;
     fzf.enable = true;
